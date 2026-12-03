@@ -22,6 +22,16 @@
     impureFontDirectories = [];
     includes = [];
   };
+  gstPlugins = with pkgs.gst_all_1; [
+    gstreamer
+    gst-plugins-base
+    (gst-plugins-good.override {
+      gtkSupport = true;
+    })
+    gst-plugins-bad
+  ];
+
+  gstPluginPath = lib.makeSearchPath "lib/gstreamer-1.0" gstPlugins;
 in
   pkgs.appimageTools.wrapType2 {
     inherit pname version src;
@@ -33,17 +43,19 @@ in
           libmspack
           libsoup_3
           webkitgtk_4_1
-
           gst_all_1.gstreamer
           gst_all_1.gst-plugins-base
+          (gst_all_1.gst-plugins-good.override {
+            gtkSupport = true;
+          })
           gst_all_1.gst-plugins-bad
-          gst_all_1.gst-plugins-good
         ];
 
     profile = ''
       export LD_LIBRARY_PATH=/usr/lib64:/usr/lib''${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}
       export FONTCONFIG_FILE=${fontsConf}
       export WEBKIT_DISABLE_COMPOSITING_MODE=1
+      export GST_PLUGIN_SYSTEM_PATH_1_0="${gstPluginPath}"
       ${lib.optionalString withNvidiaGLWorkaround ''
         export __GLX_VENDOR_LIBRARY_NAME=mesa
         export __EGL_VENDOR_LIBRARY_FILENAMES=/run/opengl-driver/share/glvnd/egl_vendor.d/50_mesa.json
