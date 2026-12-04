@@ -1,7 +1,7 @@
 {
   lib,
-  makeFontsConf,
-  nanum,
+  # makeFontsConf,
+  # nanum,
   pkgs,
   source,
   withNvidiaGLWorkaround ? false,
@@ -17,11 +17,11 @@
 
   # Workaround for crash due to missing font
   # https://github.com/OrcaSlicer/OrcaSlicer/issues/11641
-  fontsConf = makeFontsConf {
-    fontDirectories = [nanum];
-    impureFontDirectories = [];
-    includes = [];
-  };
+  #fontsConf = makeFontsConf {
+  #  fontDirectories = [nanum];
+  #  impureFontDirectories = [];
+  #  includes = [];
+  #};
 
   gstGoodGtk = pkgs.gst_all_1.gst-plugins-good.override {
     gtkSupport = true;
@@ -52,7 +52,6 @@ in
 
     profile = ''
       export LD_LIBRARY_PATH=/usr/lib64:/usr/lib''${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}
-      export FONTCONFIG_FILE=${fontsConf}
       export WEBKIT_DISABLE_COMPOSITING_MODE=1
       export GST_PLUGIN_SYSTEM_PATH_1_0="${gstPluginPath}''${GST_PLUGIN_SYSTEM_PATH_1_0:+:$GST_PLUGIN_SYSTEM_PATH_1_0}"
       export GIO_EXTRA_MODULES="${pkgs.glib-networking}/lib/gio/modules''${GIO_EXTRA_MODULES:+:$GIO_EXTRA_MODULES}"
