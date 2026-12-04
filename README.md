@@ -10,6 +10,12 @@ A Nix flake that packages the official [ElegooSlicer](https://github.com/elegooo
 
 Versions are automatically updated daily.
 
+## Fork
+
+- Fixed web not loading via glib-networking
+- Fixed blank printer details page not showing due to webkit/font issues
+- camera feed not fixed yet, v1.6.x fixes this apparantly but no release date afaik
+
 ## Usage
 
 Run it directly:
